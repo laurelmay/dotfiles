@@ -56,6 +56,10 @@ function () {
       homebrew_loaded=1
     fi
   done
+
+  if [ -f "$HOME/.local/bin/mise" ]; then
+    eval "$($HOME/.local/bin/mise activate zsh)"
+  fi
 }
 
 function load_ruby() {

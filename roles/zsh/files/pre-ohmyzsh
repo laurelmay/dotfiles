@@ -18,7 +18,11 @@ zstyle ':omz:plugins:nvm' lazy-cmd eslint prettier tsc
 zstyle 'omz:update' mode auto
 
 # Plugins
-plugins=(asdf sudo zsh-syntax-highlighting virtualenv direnv nvm aws kubectl zsh-autosuggestions)
+plugins=(sudo zsh-syntax-highlighting virtualenv direnv nvm aws kubectl)
+
+if [ "$TERM" != "linux" ]; then
+  plugins+=(zsh-autosuggestions)
+fi
 
 # User configuration
 path=("$HOME/.local/bin" $path)

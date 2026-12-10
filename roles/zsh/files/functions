@@ -17,6 +17,10 @@ mkcd() {
   mkdir "$@" && cd "$_"
 }
 
+mkcdtemp() {
+  cd "$(mktemp -d)"
+}
+
 # Creates a Python package with an empty __init__.py file
 mkpypkg() {
   mkdir "$@" && touch "$_/__init__.py"
