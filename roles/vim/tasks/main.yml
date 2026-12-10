@@ -1,7 +1,0 @@
----
-- name: Install neovim configuration files
-  file:
-    src: "{{ user_local_checkout_dir }}/roles/vim/files/nvim"
-    dest: "{{ nvim_dir }}"
-    state: link
-

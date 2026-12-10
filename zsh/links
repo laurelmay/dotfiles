@@ -1,0 +1,14 @@
+# ~/.zshenv sets ZDOTDIR so the rest of the configuration lives in ~/.config/zsh rather than $HOME.
+zshenv      ~/.zshenv
+zshrc       ~/.config/zsh/.zshrc
+aliases     ~/.config/zsh/aliases
+asciinema   ~/.config/zsh/asciinema
+colors      ~/.config/zsh/colors
+functions   ~/.config/zsh/functions
+loadtools   ~/.config/zsh/loadtools
+pre-ohmyzsh ~/.config/zsh/pre-ohmyzsh
+sway        ~/.config/zsh/sway
+wslconfig   ~/.config/zsh/wslconfig
+wslfixes    ~/.config/zsh/wslfixes
+xdg         ~/.config/zsh/xdg
+zsh         ~/.config/zsh/zsh

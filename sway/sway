@@ -1,0 +1,258 @@
+# vim: set ft=swayconfig:
+
+xwayland enable
+
+# Use the cmd/Win key
+set $mod Mod4
+set $terminal ghostty
+set $browser firefox
+
+input "type:touchpad" {
+  tap enabled
+  natural_scroll enabled
+  tap_button_map lrm
+  middle_emulation enabled
+  scroll_factor 0.5
+  accel_profile adaptive
+}
+
+input type:keyboard xkb_numlock enabled
+
+# Use the Arc theme and set it in this convoluted way
+set $gnome-schema org.gnome.desktop.interface
+exec_always {
+  gsettings set $gnome-schema gtk-theme 'Arc'
+  gsettings set $gnome-schema icon-theme 'Mint-Y'
+}
+
+set $laptop eDP-1
+bindswitch --reload --locked lid:on output $laptop disable
+bindswitch --reload --locked lid:off output $laptop enable
+output "*" bg "~/.background.svg" "fit"
+
+# Font for window titles. Will also be used by the bar unless a different font
+# is used in the bar {} block below. In practice, this font is never seen.
+font pango:"Hack Nerd Font Regular","Font Awesome 5 Pro Solid" 8
+
+# Use Mouse+$mod to drag floating windows
+floating_modifier $mod
+
+default_border pixel 2
+default_floating_border pixel 0
+
+# Gaps settings
+smart_gaps on
+set $default_gaps_inner 10
+set $default_gaps_outer 5
+gaps inner $default_gaps_inner
+gaps outer $default_gaps_outer
+
+set $rosewater #f4dbd6
+set $flamingo  #f0c6c6
+set $pink      #f5bde6
+set $mauve     #c6a0f6
+set $red       #ed8796
+set $maroon    #ee99a0
+set $peach     #f5a97f
+set $green     #a6da95
+set $teal      #8bd5ca
+set $sky       #91d7e3
+set $sapphire  #7dc4e4
+set $blue      #8aadf4
+set $lavender  #b7bdf8
+set $text      #cad3f5
+set $subtext1  #b8c0e0
+set $subtext0  #a5adcb
+set $overlay2  #939ab7
+set $overlay1  #8087a2
+set $overlay0  #6e738d
+set $surface2  #5b6078
+set $surface1  #494d64
+set $surface0  #363a4f
+set $base      #24273a
+set $mantle    #1e2030
+set $crust     #181926
+
+# target                 title     bg    text   indicator  border
+client.focused           $lavender $base $text  $rosewater $lavender
+client.focused_inactive  $overlay0 $base $text  $rosewater $overlay0
+client.unfocused         $overlay0 $base $text  $rosewater $overlay0
+client.urgent            $peach    $base $peach $overlay0  $peach
+client.placeholder       $overlay0 $base $text  $overlay0  $overlay0
+client.background        $base
+
+workspace_auto_back_and_forth yes
+
+bar {
+  swaybar_command waybar
+
+  colors {
+    background         $base
+    statusline         $text
+    focused_statusline $text
+    focused_separator  $base
+    focused_workspace  $base $base $green
+    active_workspace   $base $base $blue
+    inactive_workspace $base $base $surface1
+    urgent_workspace   $base $base $surface1
+    binding_mode       $base $base $surface1
+  }
+}
+
+# Power settings from the Arch wiki
+set $Locker swaylock
+set $mode_system System (l) lock, (e) logout, (s) suspend, (h) hibernate, (r) reboot, (Shift+s) shutdown
+mode "$mode_system" {
+  bindsym l exec --no-startup-id $Locker, mode "default"
+  bindsym e exec --no-startup-id swaymsg exit, mode "default"
+  bindsym s exec --no-startup-id $Locker -f & ; systemctl suspend, mode "default"
+  bindsym r exec --no-startup-id systemctl reboot, mode "default"
+  bindsym Shift+s exec --no-startup-id systemctl poweroff -i, mode "default"
+
+  # back to normal: Enter or Escape
+  bindsym Return mode "default"
+  bindsym Escape mode "default"
+}
+bindsym $mod+x mode "$mode_system"
+bindsym $mod+l exec $Locker
+
+# Setup save & copy for screenshots
+set $screenshot ~/.config/sway/grimshot
+set $mode_screenshot_copy Copy Screenshot (1) Active Window, (2) Active Output, (3) Area, (4) Select Window
+mode "$mode_screenshot_copy" {
+  bindsym 1 exec $screenshot --notify savecopy active, mode "default"
+  bindsym 2 exec $screenshot --notify savecopy output, mode "default"
+  bindsym 3 exec $screenshot --notify savecopy area, mode "default"
+  bindsym 4 exec $screenshot --notify savecopy window, mode "default"
+
+  bindsym Return mode "default"
+  bindsym Escape mode "default"
+}
+bindsym Print mode "$mode_screenshot_copy"
+
+set $mode_resize Resize Windows () Shrink Width, () Grow Width, () Shrink Height, () Grow Height
+mode "$mode_resize" {
+    # Ditto, with arrow keys
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+
+    # Return to default mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+Shift+r mode "$mode_resize"
+
+#--------------
+# Key bindings
+#--------------
+
+# Media keys
+set $backlight xbacklight
+bindsym XF86MonBrightnessUp    exec --no-startup-id brightnessctl set 7%+
+bindsym XF86MonBrightnessDown  exec --no-startup-id brightnessctl set 7%-
+bindsym --locked XF86AudioNext exec --no-startup-id playerctl next
+bindsym --locked XF86AudioPrev exec --no-startup-id playerctl previous
+bindsym --locked XF86AudioPlay exec --no-startup-id playerctl play-pause
+
+bindsym --locked XF86AudioRaiseVolume   exec --no-startup-id "pactl set-sink-volume @DEFAULT_SINK@ +10%"
+bindsym --locked XF86AudioLowerVolume   exec --no-startup-id "pactl set-sink-volume @DEFAULT_SINK@ -10%"
+bindsym --locked XF86AudioMute          exec --no-startup-id "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+
+# Workspace bindings
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+bindsym $mod+Control+Left workspace prev
+bindsym $mod+Control+Right workspace next
+bindgesture swipe:3:left workspace prev
+bindgesture swipe:3:right workspace next
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+bindsym $mod+Control+Shift+Left move workspace prev
+bindsym $mod+Control+Shift+Right move workspace next
+
+# Console binding
+bindsym $mod+Return exec $terminal
+
+# Kill bindings
+bindsym --inhibited $mod+q kill
+
+# Replace these with dmenu_run for default config
+set $wofi wofi --no-actions --allow-images --allow-markup --gtk-dark --prompt 'Run' --columns 2
+bindsym $mod+d       exec --no-startup-id $wofi --show run
+bindsym $mod+space   exec --no-startup-id $wofi --show drun
+bindsym $mod+v       exec --no-startup-id $wofi --show dmenu | cliphist decode | wl-copy
+
+# Window bindings
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+bindsym $mod+Minus split v
+bindsym $mod+Bar split h
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+a focus parent
+bindsym $mod+y fullscreen disable; floating enable; border 0; resize set 480 270; move window to position 1430 90
+
+bindsym --locked $mod+Shift+c reload
+
+# Specific software
+bindsym $mod+Shift+f exec $browser
+bindsym $mod+Shift+n exec $browser --private-window
+bindsym $mod+Shift+o exec --no-startup-id libreoffice
+bindsym $mod+Shift+t exec thunderbird
+
+# Teams PWA captures all keypresses
+for_window [app_id="msedge-_\w+-Default"] shortcuts_inhibitor disable
+for_window [app_id=".*Calculator"] floating enable
+for_window [window_role = "pop-up"] floating enable
+for_window [window_role = "bubble"] floating enable
+for_window [window_role = "dialog"] floating enable
+for_window [window_type = "dialog"] floating enable
+for_window [window_role = "task_dialog"] floating enable
+for_window [window_type = "menu"] floating enable
+for_window [app_id = "floating"] floating enable
+for_window [title="Firefox — Sharing Indicator$"] kill
+for_window [title = "Picture-in-Picture"] floating enable, border 0, sticky enable, resize set 480 270, move window to position 1430 90
+for_window [title = "About Mozilla Firefox"] floating enable
+# for_window [shell="xwayland"] kill
+
+include /etc/sway/config.d/*
+
+# Start some software on launch
+exec $browser
+exec mako &> /var/run/user/"$(id -u)"/mako.log
+exec kanshi &> /var/run/user/"$(id -u)"/kanshi.log
+exec /usr/bin/pinentry-gnome3
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec wl-paste --watch cliphist store
+exec export $(gnome-keyring-daemon --start)
+
+exec_always kanshictl reload
+
+exec swayidle -w

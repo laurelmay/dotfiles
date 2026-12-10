@@ -1,0 +1,4 @@
+sway                   ~/.config/sway/config
+swaylock               ~/.config/swaylock/config
+swayidle               ~/.config/swayidle/config
+xdg-desktop-portal-wlr ~/.config/xdg-desktop-portal-wlr/sway

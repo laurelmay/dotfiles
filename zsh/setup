@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+omz=$HOME/.config/zsh/.oh-my-zsh
+
+# Clones a repository unless it is already present. Updates are left to oh-my-zsh's own updater
+# and to running `git pull` in the clone.
+clone() {
+  [ -d "$2" ] || git clone --depth 1 "$1" "$2"
+}
+
+clone https://github.com/ohmyzsh/ohmyzsh "$omz"
+clone https://github.com/zsh-users/zsh-syntax-highlighting "$omz/custom/plugins/zsh-syntax-highlighting"
+clone https://github.com/zsh-users/zsh-autosuggestions "$omz/custom/plugins/zsh-autosuggestions"
+
+ln -sfn "$DOTFILES/zsh/laurel.zsh-theme" "$omz/custom/themes/laurel.zsh-theme"
+mkdir -p "$HOME/.local/share/zsh"

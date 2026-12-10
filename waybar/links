@@ -1,0 +1,2 @@
+config    ~/.config/waybar/config
+style.css ~/.config/waybar/style.css

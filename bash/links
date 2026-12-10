@@ -1,0 +1,13 @@
+bashrc       ~/.bashrc
+inputrc      ~/.inputrc
+aliases      ~/.config/bash/aliases
+asciinema    ~/.config/bash/asciinema
+colors       ~/.config/bash/colors
+functions    ~/.config/bash/functions
+lib          ~/.config/bash/lib
+loadtools    ~/.config/bash/loadtools
+pre-ohmybash ~/.config/bash/pre-ohmybash
+sway         ~/.config/bash/sway
+wslconfig    ~/.config/bash/wslconfig
+wslfixes     ~/.config/bash/wslfixes
+xdg          ~/.config/bash/xdg

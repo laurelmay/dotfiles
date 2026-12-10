@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+if ! command -v npm > /dev/null; then
+  echo "npm is not installed; skipping" >&2
+  exit 0
+fi
+
+npm config set --location=user fund false
+npm config set --location=user init-author-name "Laurel May"
+npm config set --location=user init-author-email "laurel@laurelmay.me"

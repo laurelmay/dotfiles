@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+dest=$HOME/.local/share/oh-my-bash
+[ -d "$dest" ] || git clone --depth 1 https://github.com/ohmybash/oh-my-bash "$dest"

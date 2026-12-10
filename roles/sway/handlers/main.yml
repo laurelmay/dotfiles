@@ -1,3 +1,0 @@
----
-- name: Reload sway config
-  command: swaymsg reload

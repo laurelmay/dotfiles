@@ -1,0 +1,2 @@
+config    ~/.config/git/config
+gitignore ~/.config/git/ignore

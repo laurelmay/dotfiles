@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+monitors=$HOME/.config/sway/monitors
+if [ ! -e "$monitors" ]; then
+  cat > "$monitors" <<'MONITORS'
+# Configuration for local monitor setup
+# vim: set ft=swayconfig:
+
+output eDP-1 pos 0 0
+MONITORS
+fi
+
+if ! cmp -s wallpapers/wallpaper.svg "$HOME/.background.svg" || [ ! -e "$HOME/.background-lock.png" ]; then
+  cp wallpapers/wallpaper.svg "$HOME/.background.svg"
+  convert "$HOME/.background.svg" -blur 0x10 "$HOME/.background-lock.png"
+fi
+
+curl -fsSL https://raw.githubusercontent.com/OctopusET/sway-contrib/master/grimshot \
+  -o "$HOME/.config/sway/grimshot"
+chmod 755 "$HOME/.config/sway/grimshot"
+
+if [ -n "${SWAYSOCK:-}" ]; then
+  swaymsg reload
+fi

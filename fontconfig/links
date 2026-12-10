@@ -1,0 +1,2 @@
+60-font-awesome.conf ~/.config/fontconfig/conf.d/60-font-awesome.conf
+99-fonts.conf        ~/.config/fontconfig/conf.d/99-fonts.conf
